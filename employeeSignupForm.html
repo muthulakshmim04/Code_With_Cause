@@ -1,0 +1,90 @@
+<template>
+    <lightning-card title="Employee Volunteering Signup">
+        <div class="slds-p-around_medium">
+            <lightning-input 
+                label="Full Name" 
+                value={name} 
+                onchange={handleChange} 
+                data-field="Name">
+            </lightning-input>
+
+            <lightning-input 
+                label="Email" 
+                value={email} 
+                onchange={handleChange} 
+                data-field="Employee_Email__c">
+            </lightning-input>
+
+            <lightning-textarea 
+                label="Skills" 
+                value={skills} 
+                onchange={handleChange} 
+                data-field="Skills__c">
+            </lightning-textarea>
+
+            <lightning-textarea 
+                label="Interests" 
+                value={interests} 
+                onchange={handleChange} 
+                data-field="Interests__c">
+            </lightning-textarea>
+
+            <lightning-combobox 
+                label="Preferred Cause" 
+                value={preferredCause}
+                options={causeOptions} 
+                onchange={handleChange} 
+                data-field="Preferred_Cause__c">
+            </lightning-combobox>
+
+            <div class="slds-m-top_medium">
+                <lightning-button 
+                    variant="brand" 
+                    label="Submit" 
+                    onclick={handleSubmit}>
+                </lightning-button>
+            </div>
+        </div>
+    </lightning-card>
+
+    <!-- Floating Chat Button -->
+    <div class="chat-button" onclick={toggleChat}>
+        💬
+    </div>
+
+    <!-- Chat Modal -->
+    <template if:true={showChat}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open">
+            <div class="slds-modal__container chat-modal">
+                <header class="slds-modal__header">
+                    <button class="slds-button slds-modal__close" title="Close" onclick={toggleChat}>×</button>
+                    <h2 class="slds-text-heading_medium">AI Chat Assistant (Claude)</h2>
+                </header>
+                <div class="slds-modal__content chat-content">
+                    <div class="chat-window">
+                        <template for:each={messages} for:item="msg">
+                            <div key={msg.id} class={msg.className}>
+                                <p>{msg.text}</p>
+                            </div>
+                        </template>
+                    </div>
+
+                    <div class="chat-input">
+                        <lightning-input 
+                            placeholder="Type your message..." 
+                            value={userInput} 
+                            onchange={handleInputChange}>
+                        </lightning-input>
+
+                        <lightning-button 
+                            variant="brand" 
+                            label="Send" 
+                            onclick={handleSend}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>
